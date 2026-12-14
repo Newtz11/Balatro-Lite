@@ -52,19 +52,4 @@ Bản dự phòng nằm trong `%APPDATA%\Balatro-Lite-Recovery\<thời gian-mã>
 
 Menu từ chối ZIP **v0.1** vì phạm vi rộng và có thể chứa mật khẩu. Để chuyển đổi ZIP do chính bạn tạo, giải nén vào một thư mục riêng và đối chiếu SHA-256 theo manifest cũ. Dùng máy hoặc tài khoản Windows thử nghiệm, đóng game và chỉ chép các file profile đã xác định từ `data/<id>/` vào ID tương ứng. Nhập lại thông tin room và tạo ZIP mới bằng End. Nếu còn máy nguồn, tạo ZIP v0.2 trực tiếp ở đó.
 
-## Nghiệm thu trên RevoltG
 
-**Máy A.** Cài Balatro sạch bằng Steam, chạy Start, cài bộ mod cố định, chọn **2** và xác nhận mod đã nạp. Ghi lại phiên bản, room, seed, slot và tùy chọn BalatroAP. Thực hiện một check gửi item sang Minecraft hoặc game khác và nhận một item. Chơi dở một run, ghi lại ante, blind, Joker và các mở khóa. Thoát hẳn, chạy End rồi chép ZIP và cache về máy cá nhân.
-
-**Máy B.** Cài cùng build Steam, chép bộ portable, cache và ZIP. Nếu có thể, chuẩn bị một profile vanilla ngoài phạm vi để đối chiếu. Tắt Steam Cloud riêng cho game, chạy Start và chọn **1**. Chọn Archipelago, nhập lại mật khẩu và kết nối đúng room, seed, slot cũ. Kiểm tra vanilla ngoài phạm vi, mở khóa, Continue và trạng thái run.
-
-**Đối chứng server.** Trên phiên thuê sạch khác, dùng cùng bộ mod, chọn **2** và kết nối cùng room, seed, slot. So sánh trước khi chơi tiếp. BalatroAP có thể xóa các file local khi chọn AP và dựng lại run, deck wins và Joker wins từ dữ liệu server dùng khóa player/team. Nếu tiến trình có ở cả lượt dùng ZIP và lượt đối chứng, ghi nhận hiệu ứng server. Xác minh riêng dữ liệu ZIP bằng hash các file trước khi nạp AP. [Nạp profile](https://github.com/BurndiL/BalatroAP/blob/v0.1.9f/randomizer.lua#L2302-L2324) · [Đọc run từ server](https://github.com/BurndiL/BalatroAP/blob/v0.1.9f/ap_connection.lua#L1549-L1554) · [Các khóa lưu server](https://github.com/BurndiL/BalatroAP/blob/v0.1.9f/ap_connection.lua#L1837-L1858)
-
-## Kiểm thử và SHA-256
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Tests\Test-Balatro-Lite.ps1
-Get-FileHash .\Balatro-Lite-v0.2.zip -Algorithm SHA256
-```
-
-So sánh hash bản portable với `Balatro-Lite-v0.2.zip.sha256`. Xem [CHANGELOG](CHANGELOG.md) để biết kết quả đã chạy và giới hạn còn lại.
